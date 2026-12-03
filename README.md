@@ -14,7 +14,9 @@ medium second-tier stories, four compact third-tier stories, and a
 "Today in numbers" bar at the bottom. Every story carries a status
 chip (OFFICIAL / CONFIRMED / REPORTED) and its sources. The image is
 English-only so it renders correctly with the fonts present on
-ordinary Linux runners.
+ordinary Linux runners. The 7 photographs are embedded as base64
+text in `photos.py` (see "Photos" below) so the repository holds
+only UTF-8 text files.
 
 ## Layout (v3, 2026-12-03 revision)
 
@@ -94,7 +96,7 @@ echoes with 7 full stories plus the numbers bar; it does not claim
 - Tags: teal-tint chip `#D6E9E4` with deep-teal text
 - Hairlines: `#E0D4BE`
 
-## Photos (v4, real photographs, local files in assets/)
+## Photos (v5, real photographs embedded as base64 text in photos.py)
 
 All seven are public-domain photographs (or CC0 public-domain
 dedications, which require no attribution) from Wikimedia Commons.
@@ -140,9 +142,21 @@ photos were replaced on 2026-12-03):
    dedication, no attribution required)**.
    https://commons.wikimedia.org/wiki/File:DSC_2811_athens_airport_passport_control_2018.jpg
 
-Photos are downloaded once into `assets/`; `main.py` only reads
-those local files at run time — no network, no clock, no randomness.
-Each photo is centre-cropped and resized to exactly fill its panel.
+Why base64, and where the photos live now: GitHub's `push_files`
+only accepts UTF-8 text files, so binary JPGs cannot be pushed that
+way. The 7 photos (1,819,864 bytes of JPG in total) are therefore
+embedded as base64 text in `photos.py` (2,778,498 bytes, one dict
+`PHOTOS_B64` keyed by filename, values wrapped at 76 characters).
+The bytes are unchanged — each decoded photo's SHA-256 matches its
+original JPG exactly. `main.py` decodes them at run time with
+`base64` + `BytesIO` and feeds the bytes to Pillow; it reads no
+`assets/` file, uses no network, no clock and no randomness. Each
+photo is centre-cropped and resized to exactly fill its panel.
+The original JPGs are still kept in the local `assets/` directory
+as a backup, but they are not part of the program and are not
+needed to run it (verified: copying only the text files to a clean
+directory and running `main.py` there produces the identical
+output).
 
 ## How to run
 
@@ -151,15 +165,24 @@ python3 main.py
 # writes output/entry.png (1024x1024 PNG)
 ```
 
-No network access, no clock, no randomness: all news text is hard-coded
-in `main.py`, fonts, colours and layout are fixed, and Pillow writes no
+Only text files are needed to run it: `main.py` and `photos.py`
+(plus `README.md` / `LICENSE`, which are documentation). No
+network access, no clock, no randomness: all news text is hard-coded
+in `main.py`, the photos are embedded base64 text in `photos.py`,
+fonts, colours and layout are fixed, and Pillow writes no
 timestamps into the PNG.
 
-## Verification (2026-12-03, local run, v4 — all photos public domain)
+## Verification (2026-12-03, local run, v5 — photos embedded as base64)
 
-- Ran twice; both runs byte-identical (`cmp` clean).
+- Ran twice after deleting `output/`; both runs byte-identical
+  (`cmp` clean).
 - SHA-256: `504ce3d89ba0e37e07638e09332e6545763c79a2ebc40d853588ef15db96eb71`
+  — **identical to the v4 hash**, as expected: the photo bytes are
+  unchanged, only their container changed (JPG files → base64 text).
 - Size: 653,872 bytes (limit 1 MiB), dimensions 1024×1024 (limit 1024×1024).
+- Also verified in a clean directory containing only the text files
+  (no `assets/`): same output, same SHA-256 — the program no longer
+  depends on the JPG files.
 - Image visually checked: masthead, lead, tier-2 and tier-3 cards,
   numbers bar and footer all fit; no text is clipped, overflowing or
   overlapping; all seven photos are visible and recognisable.
@@ -223,13 +246,16 @@ confirmed/reported on 3 December; that is stated for each one.
 ## What is still needed before submitting (not done here)
 
 This folder is a complete, locally submittable work — but nothing has
-been submitted, and no account has been created. Before submitting,
-Wilson still needs to provide / decide:
+been submitted yet. The public repository already exists
+(https://github.com/Chenyuwa/news-image-20261203, main branch,
+currently LICENSE / README.md / main.py only); the updated files
+(`photos.py`, the new `main.py` and `README.md`) still need to be
+pushed. Before submitting to make.fun, Wilson still needs to
+provide / decide:
 
-1. **A GitHub account** — the entry must live in a public repository
-   owned by his own GitHub account (created after the competition
-   opened), under an OSI-approved license (MIT `LICENSE` is included
-   here), with `main.py` at the root; or a source bundle instead.
+1. **Push the updated files** — `photos.py` (new), `main.py`
+   (updated) and `README.md` (updated) to the existing public
+   repository, under the MIT `LICENSE` already there.
 2. **A make.fun account / Solana keypair** — the account *is* a Solana
    keypair, which is also the default wallet for the USDC prize. The
    prize is USDC **on Solana**, not on Arbitrum: it cannot be paid to
