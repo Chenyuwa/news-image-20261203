@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261203/Chenyuwa/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/Chenyuwa/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A program that sums up 3 December 2026's world news in one 1024×1024 image: a newspaper-style page with a cover lead story, two medium stories and four compact stories, using public-domain photographs embedded as base64 in photos.py.
+A program that sums up 3 December 2026's world news in one 1024×1024 image: a newspaper-style page with a cover lead story, two medium stories and four compact stories, using public-domain photographs in assets/.
 
 ## Run it
 
@@ -18,7 +18,7 @@ python3 main.py
 
 ## The image
 
-`main.py` (Python 3, Pillow only) renders a 1024×1024 editorial news page and writes it to `output/entry.png`. No network access, no clock, no randomness: all news text is hard-coded in `main.py`, the photographs are embedded as base64 in `photos.py`, and Pillow writes no timestamps into the PNG, so two runs write identical bytes.
+`main.py` (Python 3, Pillow only) renders a 1024×1024 editorial news page and writes it to `output/entry.png`. No network access, no clock, no randomness: all news text is hard-coded in `main.py`, the photographs are local files in `assets/`, and Pillow writes no timestamps into the PNG, so two runs write identical bytes.
 
 Verification (2026-12-03, local run, v4): ran twice, byte-identical. SHA-256: `504ce3d89ba0e37e07638e09332e6545763c79a2ebc40d853588ef15db96eb71`. Size: 653,872 bytes (limit 1 MiB), dimensions 1024×1024.
 
@@ -36,4 +36,4 @@ All seven were reported on Thursday 3 December 2026 and cross-checked against at
 
 ## Photos
 
-All seven photographs are from Wikimedia Commons and are public domain or CC0 (representative photos on each story's theme, not photos of the events themselves — the Commons library has no freely licensed photo of the 3 December events themselves). Sources are listed in the original build notes; the photos are embedded in `photos.py` so the program needs no network at run time.
+All seven photographs are from Wikimedia Commons and are public domain or CC0 (representative photos on each story's theme, not photos of the events themselves — the Commons library has no freely licensed photo of the 3 December events themselves). The photos live in `assets/` so the program needs no network at run time.

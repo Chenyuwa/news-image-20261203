@@ -17,9 +17,8 @@ Layout (v3, borrowed from the 29 Nov winning entries -- see README.md):
 
 Deterministic by design:
   * all news text is hard-coded below (no network, no clock, no
-    randomness); photos are embedded as base64 text in photos.py
-    (see below) and decoded with BytesIO, centre-cropped and
-    resized to fixed sizes -- no assets/ files are read;
+    randomness); photos are local files in assets/, centre-cropped
+    and resized to fixed sizes;
   * fixed fonts, colours, layout and PNG compression level;
   * Pillow writes no timestamps into the PNG.
 Running this program twice on the same machine produces identical
@@ -38,21 +37,15 @@ Palette (kept from v2, editorial teal / warm cream / terracotta):
   * paper: warm cream #FAF4E6, cards: #FFFDF7
   * accents: terracotta, mustard #D09A3A, sage #7A9E8A, coral #E87A4A
   * tags: teal tint #D6E9E4 with deep-teal text
-Photos: one real photograph per story, embedded as base64 text in
-photos.py (the original JPG bytes, unchanged; see README.md for
-source and licence). At run time main.py decodes them from photos.py
-with BytesIO -- it does not read assets/ or any other file, and it
-does not use the network. The assets/ directory is kept locally
-only as a backup of the original JPGs.
+Photos: one real photograph per story, stored in assets/
+(downloaded once from Wikimedia Commons; see README.md for source
+and licence). At run time main.py only reads those local files.
 """
 
 import hashlib
-import io
 import os
 
 from PIL import Image, ImageDraw, ImageFont
-
-import photos
 
 W, H = 1024, 1024
 
@@ -249,21 +242,21 @@ def draw_chip(draw, x, y, text, fnt, fg, bg, pad_x=8, h=24):
 
 
 # ------------------------------------------------------------------- photos
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 _photo_cache = {}
 
 
 def load_photo(filename, w, h):
-    """Load an embedded photo, centre-crop to w:h and resize to (w, h).
+    """Load a local asset photo, centre-crop to w:h and resize to (w, h).
 
-    The photo bytes come from photos.py (base64 text decoded with
-    BytesIO), identical to the original JPG bytes in assets/.
     Deterministic: fixed crop (centre) and fixed LANCZOS resize, no
-    randomness. Cached so each photo is decoded once.
+    randomness. Cached so each file is read once.
     """
     key = (filename, w, h)
     if key in _photo_cache:
         return _photo_cache[key]
-    im = Image.open(io.BytesIO(photos.photo_bytes(filename))).convert("RGB")
+    path = os.path.join(BASE_DIR, "assets", filename)
+    im = Image.open(path).convert("RGB")
     tw, th = im.size
     target = w / h
     if tw / th > target:  # too wide: crop sides
