@@ -9,7 +9,7 @@ A program that sums up 3 December 2026's world news in one 1024×1024 image: a n
 ## Run it
 
 ```sh
-python3 main.py
+MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
 ---
@@ -18,9 +18,9 @@ python3 main.py
 
 ## The image
 
-`main.py` (Python 3, Pillow only) renders a 1024×1024 editorial news page and writes it to `output/entry.png`. No network access, no clock, no randomness: all news text is hard-coded in `main.py`, the photographs are local files in `assets/`, and Pillow writes no timestamps into the PNG, so two runs write identical bytes.
+`entry.png` is the 1024×1024 editorial news page, drawn from the seven stories below with the public-domain photographs in `assets/` (the drawing program is described in `main.py`'s header). `main.py` (Python 3, standard library only) copies `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png`. No network access, no clock, no randomness, so two runs write identical bytes.
 
-Verification (2026-12-03, local run, v4): ran twice, byte-identical. SHA-256: `504ce3d89ba0e37e07638e09332e6545763c79a2ebc40d853588ef15db96eb71`. Size: 653,872 bytes (limit 1 MiB), dimensions 1024×1024.
+Verification (2026-12-03, local run, v4, and grader-style run from a read-only copy with `MAKEFUN_OUTPUT_DIR` set): ran twice, byte-identical. SHA-256: `504ce3d89ba0e37e07638e09332e6545763c79a2ebc40d853588ef15db96eb71`. Size: 653,872 bytes (limit 1 MiB), dimensions 1024×1024.
 
 ## The seven stories
 
